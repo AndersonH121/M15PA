@@ -1,0 +1,62 @@
+Palmer Penguins Module 15 Lab and Programming Assignment
+
+Part 2: AI Debugging Prompt (reconstructed from the assignment instructions)
+
+Act as a Python programming tutor. I am a beginning Python programmer working with Palmer Penguins species counts. Identify the two logic errors in the following program. The total number of penguins should be 342, and Adelie should have the largest count. Briefly explain each error and provide the corrected Python statements.
+
+# PalmerPenguinsM15.py
+# Anderson Hinson
+# 12/14/2026
+# Module 15 Lab and Programming Assignment
+
+# Palmer Penguins species data
+species = ["Adelie", "Chinstrap", "Gentoo"]
+counts = [151, 68, 123]
+
+print("Palmer Penguins Analysis")
+print()
+
+# Calculate the total number of penguins
+total = counts[0] + counts[1]
+
+# Find the species with the largest count
+largest_index = counts.index(min(counts))
+largest_species = species[largest_index]
+largest_count = counts[largest_index]
+
+# Calculate the percentage of the largest species
+percentage = largest_count / total * 100
+
+# Display the results
+print("Total penguins:", total)
+print("Largest species:", largest_species)
+print("Largest count:", largest_count)
+print(f"Percentage of total: {percentage:.2f}%")
+
+AI Response (ChatGPT)
+
+1. The total calculation only adds the counts for Adelie and Chinstrap, leaving out Gentoo. Using sum() includes the counts of all three species and produces the correct total of 342.
+
+Corrected statement:
+total = sum(counts)
+
+2. The min() function finds the smallest count instead of the largest count. Replacing min() with max() identifies Adelie as the species with the largest count of 151.
+
+Corrected statement:
+largest_index = counts.index(max(counts))
+
+With these corrections, the percentage of the total represented by Adelie is 44.15%.
+
+Part 4: Evaluate the AI Response (draft reflection answers)
+
+1. Did the AI correctly identify both logic errors? Explain briefly.
+
+Yes, the AI correctly identified that the total calculation excluded the Gentoo count and that min() selected the smallest count instead of the largest. The corrections produce the expected total of 342 and identify Adelie as the largest species.
+
+2. Why is it important to verify AI-generated code instead of assuming that its suggestions are correct?
+
+AI can generate code that runs without errors but still produces incorrect results. Verifying the output against the expected results helps ensure that the suggested corrections actually work.
+
+3. What is one potential risk of using AI-generated programming solutions without reviewing them?
+
+One potential risk is accepting code that contains unnoticed logic errors, which could lead to inaccurate data analysis and incorrect conclusions.
